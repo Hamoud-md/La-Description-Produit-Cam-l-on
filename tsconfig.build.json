@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "sourceMap": true,
+    "rootDir": ".",
+    "outDir": "dist/lib",
+    "lib": ["ES2022"],
+    "types": []
+  },
+  "include": ["src/index.ts", "src/data", "src/engine", "data/**/*.json"]
+}

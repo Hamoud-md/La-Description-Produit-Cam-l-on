@@ -1,0 +1,67 @@
+/* Embedded mode: MORPH lives inside the host's layout; the host owns the page chrome. */
+.morph-embedded {
+  container-type: inline-size;
+  border-radius: var(--morph-radius);
+  overflow: clip;
+}
+
+.morph-embedded .toolbar {
+  position: static;
+}
+
+.morph-embedded .perf-hero {
+  min-height: min(68vh, 640px);
+}
+
+/* Way in and way out of the object: always visible, in the shared identity. */
+.morph-embedded .morph-exit,
+.morph-embedded .morph-visit-end {
+  --bg: var(--h46-dark);
+  --morph-focus: var(--morph-focus-dark);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 0.65rem var(--morph-gutter);
+  background: var(--h46-dark);
+  color: var(--h46-light);
+}
+
+.morph-embedded .morph-exit a,
+.morph-embedded .morph-visit-end a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.morph-embedded .morph-exit a:hover,
+.morph-embedded .morph-visit-end a:hover {
+  text-decoration: underline;
+}
+
+.morph-embedded .morph-exit-context {
+  font-family: var(--morph-font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--h46-accent);
+}
+
+.morph-embedded .morph-visit-end {
+  padding-block: 1.5rem;
+  border-top: 3px solid var(--h46-accent);
+}
+
+.morph-embedded .morph-next {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-family: var(--morph-font-display);
+  font-size: clamp(1.2rem, 2.6vw, 1.7rem);
+  font-weight: 400 !important;
+}
+
+.morph-embedded .morph-exit-link {
+  color: var(--h46-accent) !important;
+}

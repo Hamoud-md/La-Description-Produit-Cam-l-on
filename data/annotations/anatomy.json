@@ -1,0 +1,21 @@
+{
+  "description": "Hotspots of the Product Anatomy Explorer. Positions are percentages of the official image (x from the left, y from the top), placed by visual inspection and checked on browser screenshots. Every excerpt is quoted verbatim from the functionality whose title is given (checked by tests). No hotspot states anything that is not in the excerpt.",
+  "method": "visual-placement",
+  "placedAt": "2026-12-03",
+  "images": [
+    {
+      "imageResourceId": "p2833332",
+      "hotspots": [
+        { "id": "cockpit", "label": "Poste de pilotage", "x": 69, "y": 36, "featureTitle": "POSTE DE PILOTAGE : CINTRE ET POTENCE", "excerpt": "Le flare de 16º est idéal pour la pratique du gravel afin de garder une position confortable et une bonne maniabilité du vélo.", "detailImageResourceId": "p2833334" },
+        { "id": "fork", "label": "Fourche carbone", "x": 71, "y": 52, "featureTitle": "FOURCHE CARBONE", "excerpt": "La fourche du GRVL AF est en carbone pour la rigidité et le dynamisme, avec un pivot aluminium pour garantir la robustesse.", "detailImageResourceId": "p2833333" },
+        { "id": "brakes", "label": "Freins à disque", "x": 75, "y": 62, "featureTitle": "FREINAGE HYDRAULIQUE A DISQUES", "excerpt": "Disques avant / arrière SRAM paceline 160mm centerlock", "detailImageResourceId": "p2833333" },
+        { "id": "tyres", "label": "Pneus", "x": 91, "y": 64, "featureTitle": "PNEUS HUTCHINSON TOUAREG POLYVALENTS", "excerpt": "Pneus Hutchinson Touareg 45x700mm", "detailImageResourceId": "p2833337" },
+        { "id": "frame", "label": "Cadre aluminium", "x": 58, "y": 52.5, "featureTitle": "CADRE ALUMINIUM PERFORMANT ET CONFORTABLE", "excerpt": "Le cadre du GRVL AF est en aluminium 6061 double épaisseur afin de réduire son poids et améliorer sa nervosité, ce qui en fait un vélo particulièrement joueur.", "detailImageResourceId": "p2833336" },
+        { "id": "saddle", "label": "Selle et tige de selle", "x": 34, "y": 33, "featureTitle": "POSITION", "excerpt": "Le flex naturel de la tige de selle permis par son diamètre de 27,2 permet de filtrer les vibrations et les chocs pour plus de confort", "detailImageResourceId": "p2833335" },
+        { "id": "crankset", "label": "Pédalier", "x": 44, "y": 66, "featureTitle": "TRANSMISSION SRAM APEX 1x12 VITESSES", "excerpt": "Pédalier SRAM Apex 1 D1 DUB WIDE 40T", "detailImageResourceId": "p2833330" },
+        { "id": "drivetrain", "label": "Transmission 1x12", "x": 23, "y": 63, "featureTitle": "TRANSMISSION SRAM APEX 1x12 VITESSES", "excerpt": "Ce vélo est équipé d'une transmission SRAM APEX mono plateau et 12 vitesses.", "detailImageResourceId": "p2833330" },
+        { "id": "wheels", "label": "Roues", "x": 13, "y": 72, "featureTitle": "ROUES ALUMINIUM ADAPTEES A LA PRATIQUE OFFROAD", "excerpt": "Roues compatibles avec des pneus d'une largeur minimum de 35 mm et maximum 50 mm.", "detailImageResourceId": null }
+      ]
+    }
+  ]
+}

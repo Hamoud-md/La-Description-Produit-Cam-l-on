@@ -1,0 +1,22 @@
+{
+  "description": "Identity of the official Decathlon challenge datasets. The JSON files listed here are the reference and must never be edited; enrichment lives in data/annotations/.",
+  "upstream": {
+    "repository": "https://github.com/Weamix/nuit_info_2026_decathlon_smart_description",
+    "commit": "c3f9b652a23d4e0906944e910de85cfc92f139a4",
+    "rawBaseUrl": "https://raw.githubusercontent.com/Weamix/nuit_info_2026_decathlon_smart_description/c3f9b652a23d4e0906944e910de85cfc92f139a4"
+  },
+  "datasets": [
+    {
+      "id": "chaussettes",
+      "file": "data/chaussettes.json",
+      "bytes": 212140,
+      "sha256": "907efab5ffca767a08bcf15c74221aa6750034edd2e7b04900146008d0b0ec7c"
+    },
+    {
+      "id": "velo",
+      "file": "data/velo.json",
+      "bytes": 158574,
+      "sha256": "31c124cbb6a26784fc6257708e2284b4de42899042da2445f6481e84ae83ed51"
+    }
+  ]
+}

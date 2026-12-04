@@ -1,0 +1,19 @@
+{
+  "description": "Role and alternative text of official images, from visual inspection. Alt texts describe only what is visible or stated in the official data. relatedFeatureTitles must match functionalities[].functionalityTitle verbatim (checked by tests).",
+  "method": "visual-inspection",
+  "inspectedAt": "2026-12-03",
+  "entries": [
+    { "resourceId": "p2833332", "role": "packshot-profile", "alt": "Vélo gravel GRVL AF beige crème vu de profil, côté transmission, sur fond clair.", "relatedFeatureTitles": [] },
+    { "resourceId": "p2833331", "role": "packshot-angle", "alt": "Vélo gravel GRVL AF beige crème vu de trois-quarts avant.", "relatedFeatureTitles": [] },
+    { "resourceId": "p2877357", "role": "lifestyle", "alt": "Trois cyclistes roulent à vélo gravel sur une piste de terre, devant un plan d'eau et des collines.", "relatedFeatureTitles": ["LA GAMME GRAVEL AF"] },
+    { "resourceId": "p2833329", "role": "packshot-angle", "alt": "Vélo gravel GRVL AF beige crème vu de trois-quarts arrière, côté transmission.", "relatedFeatureTitles": [] },
+    { "resourceId": "p3128415", "role": "infographic-size-chart", "alt": "Tableau officiel des tailles du GRVL AF, de XS à XL : taille du cycliste, hauteur d'entrejambe et hauteurs de selle minimale et maximale. Les valeurs sont reprises dans un tableau accessible.", "relatedFeatureTitles": ["CHOISIR LA TAILLE DE MON VELO"] },
+    { "resourceId": "p3128416", "role": "infographic-geometry", "alt": "Schéma de géométrie du cadre GRVL AF et tableau des cotes de XS à XL (longueurs en millimètres, angles en degrés). Les valeurs sont reprises dans un tableau accessible.", "relatedFeatureTitles": [] },
+    { "resourceId": "p2833330", "role": "detail", "alt": "Gros plan sur la transmission : cassette, dérailleur arrière, chaîne et pédalier marqué Apex.", "relatedFeatureTitles": ["TRANSMISSION SRAM APEX 1x12 VITESSES"] },
+    { "resourceId": "p2833334", "role": "detail", "alt": "Gros plan sur le poste de pilotage : cintre, leviers de frein et de vitesses, tête de fourche.", "relatedFeatureTitles": ["POSTE DE PILOTAGE : CINTRE ET POTENCE", "FREINAGE HYDRAULIQUE A DISQUES"] },
+    { "resourceId": "p2833333", "role": "detail", "alt": "Gros plan sur la roue avant, la fourche noire et le disque de frein.", "relatedFeatureTitles": ["FOURCHE CARBONE", "FREINAGE HYDRAULIQUE A DISQUES", "ROUES ALUMINIUM ADAPTEES A LA PRATIQUE OFFROAD"] },
+    { "resourceId": "p2833335", "role": "detail", "alt": "Gros plan sur la selle et la tige de selle graduée.", "relatedFeatureTitles": ["POSITION"] },
+    { "resourceId": "p2833336", "role": "detail", "alt": "Gros plan sur le nœud de selle et les haubans du cadre aluminium beige crème.", "relatedFeatureTitles": ["CADRE ALUMINIUM PERFORMANT ET CONFORTABLE"] },
+    { "resourceId": "p2833337", "role": "detail", "alt": "Gros plan sur le pneu Hutchinson Touareg marqué « Tubeless Ready ».", "relatedFeatureTitles": ["PNEUS HUTCHINSON TOUAREG POLYVALENTS"] }
+  ]
+}

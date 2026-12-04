@@ -1,0 +1,11 @@
+{
+  "description": "Accessories, references and compatibilities explicitly mentioned in official product texts. Each entry quotes its source verbatim (checked by tests). No accessory is suggested unless Decathlon's own text mentions it.",
+  "entries": [
+    { "id": "tubeless-valves", "supermodelId": "342976", "kind": "reference", "label": "Valves tubeless", "reference": "8551979", "path": "$.functionalities[7].functionalityValue", "excerpt": "valves ref 8551979" },
+    { "id": "tubeless-sealant", "supermodelId": "342976", "kind": "reference", "label": "Liquide préventif", "reference": "8363393", "path": "$.functionalities[7].functionalityValue", "excerpt": "liquide préventif ref 8363393" },
+    { "id": "frame-protection", "supermodelId": "342976", "kind": "reference", "label": "Stickers de protection du cadre", "reference": "8486947", "path": "$.functionalities[12].functionalityValue", "excerpt": "stickers de protection transparents suivants : 8486947" },
+    { "id": "clipless-pedals", "supermodelId": "342976", "kind": "advice", "label": "Pédales automatiques", "reference": null, "path": "$.functionalities[9].functionalityValue", "excerpt": "nous conseillons l'usage de pédales automatiques afin de pouvoir exploiter pleinement les qualités de ce vélo" },
+    { "id": "mudguards-rack", "supermodelId": "342976", "kind": "compatibility", "label": "Garde-boue et porte-bagage", "reference": null, "path": "$.functionalities[2].functionalityValue", "excerpt": "Le cadre et la fourche sont compatibles avec garde boue et porte bagage." },
+    { "id": "fork-bags", "supermodelId": "342976", "kind": "compatibility", "label": "Sacoches et porte-bidons de fourche", "reference": null, "path": "$.functionalities[2].functionalityValue", "excerpt": "Trois inserts latéraux permettent de fixer des sacoches ou portes bidons additionnels pour partir à l'aventure." }
+  ]
+}

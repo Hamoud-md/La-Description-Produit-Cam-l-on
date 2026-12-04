@@ -1,0 +1,796 @@
+/*
+ * The MORPH Guide, the "Détails techniques" drawer, the "Comprendre" band, the highlight the guide
+ * leaves on its answers, and the two zooms (bike studio, socks gallery). Colours follow the
+ * experience's surface (ivory for Essential, night blue for Performance) with the gold accent.
+ */
+
+/* ── Shared chip ─────────────────────────────────────────────────────── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.32rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.82rem;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 160ms var(--morph-ease),
+    background-color 160ms var(--morph-ease);
+}
+
+.chip:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+/* ── Highlight: where the guide's answer is ──────────────────────────── */
+.guide-flash {
+  border-radius: 12px;
+  animation: guide-flash 2400ms var(--morph-ease) both;
+}
+
+@keyframes guide-flash {
+  0%,
+  60% {
+    outline: 2px solid var(--h46-accent);
+    outline-offset: 6px;
+    box-shadow: 0 0 0 10px color-mix(in srgb, var(--h46-accent) 22%, transparent);
+  }
+  100% {
+    outline: 2px solid transparent;
+    outline-offset: 12px;
+    box-shadow: 0 0 0 24px transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide-flash {
+    animation: none;
+    outline: 2px solid var(--h46-accent);
+    outline-offset: 6px;
+  }
+}
+
+/* ── The guide ───────────────────────────────────────────────────────── */
+.guide {
+  position: fixed;
+  right: clamp(0.75rem, 2vw, 1.5rem);
+  bottom: clamp(0.75rem, 2vw, 1.5rem);
+  z-index: 50;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-end;
+  gap: 0.7rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  /* Only the launcher and the panel catch the pointer, never the empty area around them. */
+  pointer-events: none;
+}
+
+.guide > * {
+  pointer-events: auto;
+}
+
+.guide-launcher {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 1.05rem 0.55rem 0.65rem;
+  border: 1px solid var(--h46-accent);
+  border-radius: 999px;
+  background: var(--h46-dark);
+  color: var(--h46-light);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 18px 40px -18px color-mix(in srgb, #000 70%, transparent);
+  transition: transform 200ms var(--morph-ease);
+}
+
+.guide-launcher:hover {
+  transform: translateY(-2px);
+}
+
+.guide.is-open .guide-launcher {
+  background: var(--h46-accent);
+  color: var(--h46-dark);
+}
+
+.guide-launcher.has-unread::after {
+  content: '';
+  position: absolute;
+  top: -0.15rem;
+  right: -0.15rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--h46-accent);
+  box-shadow: 0 0 0 2px var(--h46-dark);
+}
+
+/* The mark: a gold lens with a light point. */
+.guide-mark {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 1.3rem;
+  height: 1.3rem;
+  border: 2px solid var(--h46-accent);
+  border-radius: 50%;
+}
+
+.guide-mark::after {
+  content: '';
+  position: absolute;
+  inset: 0.22rem;
+  border-radius: 50%;
+  background: var(--h46-accent);
+  animation: guide-breathe 3.2s ease-in-out infinite;
+}
+
+.guide.is-open .guide-launcher .guide-mark {
+  border-color: var(--h46-dark);
+}
+
+.guide.is-open .guide-launcher .guide-mark::after {
+  background: var(--h46-dark);
+}
+
+@keyframes guide-breathe {
+  50% {
+    transform: scale(0.55);
+    opacity: 0.7;
+  }
+}
+
+.guide-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(24rem, calc(100vw - 1.5rem));
+  max-height: min(72svh, 40rem);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--h46-accent);
+  border-radius: 16px;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 30px 70px -30px color-mix(in srgb, #000 70%, transparent);
+  animation: menu-in 220ms var(--morph-ease) both;
+}
+
+.guide-panel[hidden] {
+  display: none;
+}
+
+.guide-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 0.9rem 0.3rem 1rem;
+}
+
+.guide-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--morph-font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.guide-mode {
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--morph-font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+
+.guide-mode--remote {
+  border-color: var(--h46-accent);
+  background: var(--h46-accent);
+  color: var(--h46-dark);
+}
+
+.guide-close,
+.drawer-close {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.guide-close:hover,
+.drawer-close:hover {
+  border-color: var(--accent);
+}
+
+.guide-mode-note {
+  padding: 0 1rem 0.6rem;
+  font-size: 0.74rem;
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.guide-log {
+  flex: 1 1 auto;
+  min-height: 4rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+}
+
+.guide-intro {
+  color: var(--ink-2);
+  font-size: 0.88rem;
+}
+
+.guide-entry {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.guide-q {
+  justify-self: end;
+  max-width: 88%;
+  padding: 0.4rem 0.8rem;
+  border-radius: 14px 14px 4px 14px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.88rem;
+}
+
+.guide-a {
+  display: grid;
+  gap: 0.4rem;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--h46-accent);
+  font-size: 0.88rem;
+}
+
+.guide-a--unavailable {
+  border-left-color: var(--line);
+}
+
+.guide-understood {
+  font-family: var(--morph-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent-text, var(--accent));
+}
+
+.morph--performance .guide-understood {
+  color: var(--accent);
+}
+
+.guide-a .statement {
+  font-size: 0.88rem;
+}
+
+.guide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.guide-action {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--h46-accent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--h46-accent) 16%, transparent);
+  color: inherit;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.guide-action:hover {
+  background: var(--h46-accent);
+  color: var(--h46-dark);
+}
+
+.guide-ai {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 10px;
+  background: var(--bg-2, color-mix(in srgb, var(--h46-accent) 14%, transparent));
+}
+
+.guide-ai-label,
+.guide-ai-note,
+.guide-suggest-label {
+  font-family: var(--morph-font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.guide-ai-facts > summary {
+  cursor: pointer;
+  font-size: 0.78rem;
+  color: var(--ink-2);
+}
+
+.guide-suggest {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.6rem 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.guide-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.guide-faq > summary {
+  width: fit-content;
+  margin-bottom: 0.35rem;
+  cursor: pointer;
+  font-size: 0.78rem;
+  color: var(--ink-2);
+}
+
+.guide-form {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.7rem 0.9rem 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+.guide-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface, transparent);
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.morph--performance .guide-form input {
+  background: color-mix(in srgb, var(--h46-light) 6%, transparent);
+}
+
+.guide-form input:focus-visible {
+  outline: 2px solid var(--h46-accent);
+  outline-offset: 1px;
+}
+
+.guide-send {
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--h46-accent);
+  color: var(--h46-dark);
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.guide-send:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+@media (max-width: 760px) {
+  .guide {
+    right: 0.6rem;
+    bottom: 0.6rem;
+    left: 0.6rem;
+  }
+
+  .guide-panel {
+    width: 100%;
+    max-height: 74svh;
+  }
+}
+
+/* ── "Comprendre": the way into the details ───────────────────────────── */
+.understand {
+  max-width: var(--morph-max);
+  margin: clamp(1.5rem, 4vw, 3rem) auto clamp(4.5rem, 8vw, 6rem);
+  padding: clamp(1.5rem, 3vw, 2.25rem) var(--morph-gutter);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.1rem 2rem;
+  border-top: 1px solid var(--accent);
+}
+
+.understand-copy {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.1rem 1rem;
+}
+
+.understand-step {
+  grid-row: span 2;
+  font-family: var(--morph-font-display);
+  font-style: italic;
+  font-size: clamp(2.6rem, 5vw, 3.6rem);
+  line-height: 0.9;
+  color: var(--accent);
+}
+
+.understand-title {
+  font-family: var(--morph-font-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.05;
+}
+
+.morph--performance .understand-title {
+  font-family: var(--morph-font-condensed);
+  font-stretch: 78%;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.understand-lead {
+  color: var(--ink-2);
+}
+
+.understand-topics {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.understand-open {
+  grid-column: 2;
+  grid-row: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.4rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--h46-dark);
+  color: var(--h46-light);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.morph--performance .understand-open {
+  background: var(--h46-accent);
+  color: var(--h46-dark);
+}
+
+.understand-open:hover {
+  box-shadow: 0 0 0 2px var(--h46-accent);
+}
+
+@media (max-width: 640px) {
+  .understand {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .understand-open {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+  }
+}
+
+/* ── "Détails techniques": a side sheet ───────────────────────────────── */
+.details-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(46rem, 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: 2px solid var(--h46-accent);
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: -40px 0 80px -40px color-mix(in srgb, #000 70%, transparent);
+}
+
+.details-drawer[open] {
+  animation: drawer-in 340ms var(--morph-ease) both;
+}
+
+.details-drawer::backdrop {
+  background: color-mix(in srgb, #101d30 55%, transparent);
+  backdrop-filter: blur(3px);
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(8%);
+    opacity: 0;
+  }
+}
+
+.drawer-sheet {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.drawer-head {
+  display: grid;
+  gap: 0.6rem;
+  padding: clamp(1.25rem, 3vw, 2rem) clamp(1rem, 3vw, 2rem) 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.drawer-title {
+  padding-right: 3rem;
+  font-family: var(--morph-font-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.05;
+}
+
+.morph--performance .drawer-title {
+  font-family: var(--morph-font-condensed);
+  font-stretch: 78%;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.drawer-close {
+  position: absolute;
+  z-index: 2;
+  top: clamp(1rem, 2.6vw, 1.6rem);
+  right: clamp(1rem, 2.6vw, 1.6rem);
+  background: var(--bg);
+}
+
+.drawer-lead {
+  color: var(--ink-2);
+  font-size: 0.92rem;
+}
+
+.drawer-topics ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.drawer-body {
+  padding: 0 clamp(1rem, 3vw, 2rem) 4rem;
+}
+
+.drawer-section {
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 1rem;
+}
+
+.drawer-section .section-header {
+  margin: 0;
+}
+
+.drawer-section[data-disclosure='open'] .section-header {
+  margin-bottom: 1rem;
+}
+
+.drawer-section .section-title {
+  font-family: var(--morph-font-display);
+  font-weight: 400;
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  line-height: 1.15;
+}
+
+.morph--performance .drawer-section .section-title {
+  font-family: var(--morph-font-condensed);
+  font-stretch: 80%;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* ── Zoom buttons (bike studio, socks gallery) ────────────────────────── */
+.studio-zoom-toggle,
+.gallery-zoom {
+  position: absolute;
+  z-index: 3;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--h46-dark) 18%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, #fff 86%, transparent);
+  color: var(--h46-dark);
+  cursor: pointer;
+  box-shadow: 0 8px 18px -10px color-mix(in srgb, #000 60%, transparent);
+}
+
+.studio-zoom-toggle[aria-pressed='true'],
+.gallery-zoom[aria-pressed='true'] {
+  background: var(--h46-dark);
+  color: var(--h46-light);
+  border-color: var(--h46-accent);
+}
+
+/* A magnifier drawn in CSS: "+" when off, "−" when on. */
+.studio-zoom-icon,
+.gallery-zoom-icon {
+  position: relative;
+  width: 0.95rem;
+  height: 0.95rem;
+  margin: -0.15rem 0 0 -0.15rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background:
+    linear-gradient(currentColor, currentColor) center / 0.45rem 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 0.45rem no-repeat;
+}
+
+[aria-pressed='true'] > .studio-zoom-icon,
+[aria-pressed='true'] > .gallery-zoom-icon {
+  background: linear-gradient(currentColor, currentColor) center / 0.45rem 2px no-repeat;
+}
+
+.studio-zoom-icon::after,
+.gallery-zoom-icon::after {
+  content: '';
+  position: absolute;
+  right: -0.4rem;
+  bottom: -0.32rem;
+  width: 0.45rem;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+/* Studio zoom: the camera moves onto the chosen component (the official photo, magnified). */
+.studio-photo {
+  transform-origin: var(--morph-spot-x) var(--morph-spot-y);
+  transition:
+    transform 700ms var(--morph-ease),
+    --morph-spot-x 600ms var(--morph-ease),
+    --morph-spot-y 600ms var(--morph-ease);
+}
+
+.studio--zoomed .studio-photo {
+  transform: scale(2);
+}
+
+.studio--zoomed .hotspot,
+.studio--zoomed .studio-tag {
+  scale: 0.5;
+}
+
+.studio--zoomed .studio-light {
+  opacity: 0;
+}
+
+/* Progressive discovery: markers appear one by one; the next one to explore pulses. */
+.hotspot {
+  animation: hotspot-in 520ms var(--morph-ease) both;
+  animation-delay: calc(450ms + var(--i, 0) * 110ms);
+}
+
+@keyframes hotspot-in {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+
+.hotspot--visited:not(.hotspot--active) {
+  background: color-mix(in srgb, var(--h46-accent) 55%, #fff);
+}
+
+.hotspot--next::before {
+  animation: perf-ping 2200ms var(--morph-ease) 1600ms infinite;
+}
+
+.studio-progress {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.2rem;
+  font-family: var(--morph-font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+}
+
+.studio-progress-bar {
+  width: 4.5rem;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--h46-dark) 14%, transparent);
+}
+
+.studio-progress-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--h46-accent-deep);
+  transition: width 500ms var(--morph-ease);
+}
+
+.studio-hint {
+  display: grid;
+  justify-items: end;
+}
+
+/* Socks gallery: the magnifier follows the pointer. */
+.gallery-main {
+  cursor: zoom-in;
+}
+
+.gallery-main img {
+  transform-origin: var(--zoom-x, 50%) var(--zoom-y, 50%);
+  transition: transform 380ms var(--morph-ease);
+}
+
+.gallery-main.is-zoomed {
+  cursor: zoom-out;
+  touch-action: none;
+}
+
+.gallery-main.is-zoomed img {
+  transform: scale(2.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hotspot,
+  .hotspot--next::before,
+  .guide-mark::after,
+  .details-drawer[open] {
+    animation: none;
+  }
+
+  .studio-photo,
+  .gallery-main img {
+    transition: none;
+  }
+}
+
+.guide-suggest--folded > summary {
+  width: fit-content;
+  cursor: pointer;
+}
+
+.guide-suggest--folded[open] > summary {
+  margin-bottom: 0.2rem;
+}

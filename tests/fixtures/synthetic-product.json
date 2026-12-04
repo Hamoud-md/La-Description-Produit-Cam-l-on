@@ -1,0 +1,40 @@
+{
+  "_comment": "SYNTHETIC TEST FIXTURE: not a real Decathlon product and never shown in the application. It proves that the engine works on a product shape it has never seen (no size guide, no annotations, unknown family).",
+  "supermodelId": "SYN-0001",
+  "webLabel": "Produit synthétique de test — gourde 750 ml",
+  "freshness": { "loaderUpdateDate": "2026-11-20T10:00:00.000Z" },
+  "brandLabel": "MARQUE FICTIVE",
+  "natureLabel": "gourde",
+  "parentProductNatureLabel": "ACCESSOIRE",
+  "catchline": "Une gourde fictive pour tester le moteur.\nElle n'existe pas.",
+  "designedFor": "les tests automatisés du moteur MORPH.",
+  "guarantee": "2",
+  "productBenefits": [
+    { "productBenefitId": "1", "productBenefitLabel": "étanchéité", "productBenefitValue": "Bouchon à vis fictif. Phrase secondaire." }
+  ],
+  "functionalities": [
+    { "functionalityTitle": "CONTENANCE", "functionalityValue": "750 ml de contenance fictive." }
+  ],
+  "structurationValues": [
+    { "structurationValueStructurationTypeId": "1", "structurationTypeLabel": "contenance (en L)", "structurationValueId": "1", "structurationValueLabel": "0,75 L" },
+    { "structurationValueStructurationTypeId": "2", "structurationTypeLabel": "niveau de pratique", "structurationValueId": "2", "structurationValueLabel": "tous niveaux" }
+  ],
+  "models": [
+    {
+      "modelId": "SYN-M1",
+      "varianceCode": "V1",
+      "webLabel": "Gourde synthétique bleue",
+      "colors": [{ "colorId": "1", "colorLabel": "bleu", "colorHexa": "#1F4E8C" }],
+      "medias": { "images": { "product": [{ "url": "https://example.invalid/p0000001/k$0/gourde.jpg", "media": { "extension": "jpg", "name": "gourde.jpg", "resource": "https://example.invalid/p0000001/k$0/" } }] } },
+      "skus": [{ "skuCode": "SYN-S1", "size": "TU", "sizeGridId": "TU", "sizeValueSortOrder": "1", "state": "ACTIVE", "availability": true }]
+    },
+    {
+      "modelId": "SYN-M2",
+      "varianceCode": "V2",
+      "webLabel": "Gourde synthétique rouge",
+      "colors": [{ "colorId": "2", "colorLabel": "rouge", "colorHexa": "#B3261E" }],
+      "medias": { "images": { "product": [] } },
+      "skus": [{ "skuCode": "SYN-S2", "size": "TU", "sizeGridId": "TU", "sizeValueSortOrder": "1", "state": "ACTIVE", "availability": false }]
+    }
+  ]
+}

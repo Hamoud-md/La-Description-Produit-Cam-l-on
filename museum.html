@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>L’Atelier des Objets Vivants — HUMANITÉ 2046 (harnais de démonstration) × MORPH</title>
+    <link rel="stylesheet" href="/src/museum/museum.css" />
+  </head>
+  <body>
+    <div class="museum-banner" role="note">
+      Harnais de démonstration&#8239;: cette page simule l’application du musée HUMANITÉ 2046 pour tester l’adaptateur d’intégration MORPH. Ce n’est pas le
+      dépôt réel du musée&#8239;; sa typographie et sa navigation sont des emplacements provisoires.
+    </div>
+    <header class="museum-header">
+      <a class="museum-brand" href="/museum.html">
+        <span class="museum-brand-mark">HUMANITÉ 2046</span>
+        <span class="museum-brand-name">Musée des réussites de l’Humanité</span>
+      </a>
+      <nav aria-label="Navigation du musée">
+        <ul>
+          <li><a href="/museum.html">Salles</a></li>
+          <li><a href="/museum.html" aria-current="page">L’Atelier des Objets Vivants</a></li>
+          <li><a href="/">MORPH autonome</a></li>
+        </ul>
+      </nav>
+      <label class="museum-lang">
+        <span>Langue de l’interface</span>
+        <select id="museum-lang">
+          <option value="fr">Français</option>
+          <option value="en">English</option>
+        </select>
+      </label>
+    </header>
+    <main class="museum-main">
+      <section class="atelier-intro" id="atelier" aria-labelledby="atelier-title">
+        <p class="atelier-eyebrow">Exposition</p>
+        <h1 class="atelier-title" id="atelier-title">L’Atelier des Objets Vivants</h1>
+        <p class="atelier-narrative">Deux objets. Deux univers. Une seule intelligence.</p>
+        <div class="atelier-more" id="atelier-more">
+          <p>
+            Dans cet atelier, une même interface lit la fiche d’un objet et se transforme pour lui&#8239;: calme et éditoriale pour une paire de chaussettes,
+            sombre et technique pour un vélo gravel. Changez d’objet ou de niveau de lecture&#8239;: la page se recompose sous vos yeux.
+          </p>
+          <p class="atelier-note">
+            Les objets sont décrits uniquement par les fiches produit Decathlon fournies pour le défi (relevé du 16/11/2026). L’exposition ne leur ajoute
+            aucune caractéristique.
+          </p>
+        </div>
+        <div class="atelier-actions">
+          <a class="atelier-enter" href="#morph-slot" id="atelier-enter">Entrer dans l’atelier</a>
+          <button type="button" class="atelier-toggle" id="atelier-toggle" aria-expanded="true" aria-controls="atelier-more">Masquer l’introduction</button>
+        </div>
+      </section>
+      <div class="museum-vitrines" role="group" aria-label="Vitrines">
+        <button type="button" data-objet="chaussettes">
+          <span class="vitrine-name">Vitrine A — Chaussettes</span>
+          <span class="vitrine-world">Univers Essentiel</span>
+        </button>
+        <button type="button" data-objet="velo">
+          <span class="vitrine-name">Vitrine B — Vélo gravel</span>
+          <span class="vitrine-world">Univers Performance</span>
+        </button>
+      </div>
+      <section id="morph-slot" class="museum-slot" aria-label="Présentation de l’objet (MORPH)"></section>
+    </main>
+    <footer class="museum-footer">HUMANITÉ 2046 — Musée des réussites de l’Humanité · pied de page géré par le musée (simulation).</footer>
+    <script type="module" src="/src/museum/main.ts"></script>
+  </body>
+</html>

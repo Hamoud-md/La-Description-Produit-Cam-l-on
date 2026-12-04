@@ -1,0 +1,11 @@
+export type * from './types';
+export { CONTENT_MODES } from './types';
+export { resolveExperience } from './resolveExperience';
+export { decideExperience, DECISION_RULES, DECISION_THRESHOLD } from './decide';
+export { composeSections, composeInteractions, composeTheme, contrastRatio, relativeLuminance, sectionDisclosure } from './compose';
+export { describeTransformation, snapshotExperience } from './transformation';
+export type { ExperienceSnapshot, Transformation } from './transformation';
+export { buildContent, buildKeyFigures, buildQuestions, firstSentence, formatNumber } from './content/buildContent';
+export { buildGlossary, GLOSSARY } from './content/glossary';
+export { answerGuideQuestion, guideActionSpace, guideFacts, guideSuggestions, normalizeQuestion, readHeightCm, validateGuideAction } from './guide';
+export type { GuideAction, GuideActionSpace, GuideAnswer, GuideFact, GuideIntent, GuideRemoteReply, GuideSuggestion } from './guide';

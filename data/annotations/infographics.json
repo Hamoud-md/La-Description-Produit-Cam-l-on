@@ -1,0 +1,64 @@
+{
+  "description": "Tables transcribed by hand from official Decathlon images. Cells are verbatim (French decimal commas kept). Never edit a value without re-checking the source image; record the new pass in verification.passes.",
+  "entries": [
+    {
+      "id": "grvl-af-size-chart",
+      "kind": "size-chart",
+      "imageResourceId": "p3128415",
+      "imageUrl": "https://contents.mediadecathlon.com/p3128415/k$acad58452ff7993d0b80a89396776f54/picture.jpg",
+      "columns": ["XS", "S", "M", "L", "XL"],
+      "rows": [
+        { "key": "SIZE", "labelVerbatim": "SIZE (cm)", "labelFr": "Taille du cycliste (plage min/max)", "unit": "cm", "cells": ["155/166", "166/173", "173/181", "181/186", "186/196"] },
+        { "key": "C", "labelVerbatim": "C: crotch (cm)", "labelFr": "Hauteur d'entrejambe (plage min/max)", "unit": "cm", "cells": ["75,7/80,2", "80,3/83,6", "83,7/87", "87,1/91,5", "91,6/97,2"] },
+        { "key": "SH_MIN", "labelVerbatim": "SH: saddle height Min (mm)", "labelFr": "Hauteur de selle minimale", "unit": "mm", "cells": ["531", "562", "581", "602", "612"] },
+        { "key": "SH_MAX", "labelVerbatim": "SH: saddle height max (mm)", "labelFr": "Hauteur de selle maximale", "unit": "mm", "cells": ["712", "742", "802", "822", "832"] }
+      ],
+      "verification": {
+        "status": "double-checked",
+        "checkedBy": "Claude (assistant), lecture visuelle cellule par cellule — relecture humaine recommandée",
+        "passes": [
+          { "date": "2026-12-03", "rendition": "600x600 (?format=auto&quality=70&f=600x600)" },
+          { "date": "2026-12-03", "rendition": "1400x1400 (?format=auto&quality=90&f=1400x1400)" }
+        ]
+      },
+      "observations": [
+        "Les plages « SIZE » de l'image diffèrent de celles du texte officiel (functionalities « CHOISIR LA TAILLE DE MON VELO ») pour les cinq tailles.",
+        "L'image ne couvre pas la taille XXL vendue (SKU 4661273).",
+        "La notation « a/b » est interprétée comme une plage minimum/maximum."
+      ]
+    },
+    {
+      "id": "grvl-af-geometry",
+      "kind": "geometry",
+      "imageResourceId": "p3128416",
+      "imageUrl": "https://contents.mediadecathlon.com/p3128416/k$e3920a65b7a24b971a573a2446cbd9d8/picture.jpg",
+      "columns": ["XS", "S", "M", "L", "XL"],
+      "rows": [
+        { "key": "ST", "labelVerbatim": "ST: seat tube length", "labelFr": "Longueur du tube de selle", "unit": "mm", "cells": ["450", "480", "500", "520", "530"] },
+        { "key": "HT", "labelVerbatim": "HT: head tube length", "labelFr": "Longueur du tube de direction", "unit": "mm", "cells": ["115", "130", "155", "185", "215"] },
+        { "key": "TT", "labelVerbatim": "TT: top tube length", "labelFr": "Longueur du tube horizontal", "unit": "mm", "cells": ["530", "540", "560", "575", "590"] },
+        { "key": "HTA", "labelVerbatim": "HTA: head tube angle", "labelFr": "Angle de direction", "unit": "°", "cells": ["70", "70", "70", "70", "70"] },
+        { "key": "STA", "labelVerbatim": "STA: seat tube angle", "labelFr": "Angle du tube de selle", "unit": "°", "cells": ["73,5", "73,5", "73,5", "73,5", "73,5"] },
+        { "key": "CS", "labelVerbatim": "CS: chainstay length", "labelFr": "Longueur des bases", "unit": "mm", "cells": ["435", "435", "435", "435", "435"] },
+        { "key": "FL", "labelVerbatim": "FL: fork length", "labelFr": "Longueur de fourche", "unit": "mm", "cells": ["396", "396", "396", "396", "396"] },
+        { "key": "FR", "labelVerbatim": "FR: fork rake", "labelFr": "Déport de fourche", "unit": "mm", "cells": ["45", "45", "45", "45", "45"] },
+        { "key": "S", "labelVerbatim": "S: stack", "labelFr": "Stack", "unit": "mm", "cells": ["535", "549", "572", "600", "629"] },
+        { "key": "R", "labelVerbatim": "R: reach", "labelFr": "Reach", "unit": "mm", "cells": ["372", "378", "391", "397", "404"] },
+        { "key": "E", "labelVerbatim": "E: wheel base", "labelFr": "Empattement", "unit": "mm", "cells": ["1020", "1031", "1052", "1069", "1086"] }
+      ],
+      "verification": {
+        "status": "double-checked",
+        "checkedBy": "Claude (assistant), lecture visuelle cellule par cellule — relecture humaine recommandée",
+        "passes": [
+          { "date": "2026-12-03", "rendition": "600x600 (?format=auto&quality=70&f=600x600)" },
+          { "date": "2026-12-03", "rendition": "1400x1400 (?format=auto&quality=90&f=1400x1400)" }
+        ]
+      },
+      "observations": [
+        "En-tête source : « lenght: mm // angle: degree » (coquille d'origine conservée dans l'image).",
+        "Le schéma légende « BB » mais le tableau ne contient aucune ligne BB : aucune valeur n'est inventée.",
+        "Le tableau ne couvre pas la taille XXL vendue (SKU 4661273)."
+      ]
+    }
+  ]
+}

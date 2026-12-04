@@ -1,0 +1,1130 @@
+/*
+ * PERFORMANCE — cinematic, technical. Bleu nuit surfaces, ivory ink, old gold as the accent,
+ * condensed grotesk and monospaced figures. The first screen is the Performance Studio: the
+ * official packshot in a lit vitrine, gold markers, an official close-up and a component rail.
+ */
+@property --morph-spot-x {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+
+@property --morph-spot-y {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+
+.morph--performance {
+  --bg: var(--h46-dark);
+  --bg-2: color-mix(in srgb, var(--h46-light) 7%, var(--h46-dark));
+  --surface: color-mix(in srgb, var(--h46-light) 4%, var(--h46-dark));
+  --deep: color-mix(in srgb, #000 32%, var(--h46-dark));
+  --ink: var(--h46-light);
+  --ink-2: color-mix(in srgb, var(--h46-light) 72%, var(--h46-dark));
+  --line: color-mix(in srgb, var(--h46-light) 17%, var(--h46-dark));
+  --accent: var(--h46-accent);
+  --accent-text: var(--h46-accent);
+  --accent-ink: var(--h46-dark);
+  --ok: #8fd19e;
+  --warn: #f0c46a;
+  --warn-bg: #3a2e12;
+  --studio: var(--h46-light);
+  --morph-focus: var(--morph-focus-dark);
+}
+
+.morph--performance .segmented-option input:checked + span {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+
+/* ── Hero: the Performance Studio ────────────────────────────────────── */
+.perf-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.perf-hero--studio {
+  background:
+    radial-gradient(55% 65% at 70% 45%, color-mix(in srgb, var(--h46-accent) 13%, transparent), transparent 70%),
+    linear-gradient(160deg, var(--h46-dark) 0%, color-mix(in srgb, #000 30%, var(--h46-dark)) 100%);
+}
+
+/* A diagonal plane of light across the stage, as in a showroom. */
+.perf-hero--studio::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(118deg, transparent 0 42%, color-mix(in srgb, var(--h46-light) 4%, transparent) 42% 64%, transparent 64%);
+}
+
+.perf-hero-copy {
+  display: grid;
+  gap: 1rem;
+  align-content: center;
+}
+
+.perf .eyebrow {
+  color: var(--accent);
+  font-family: var(--morph-font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.perf-title {
+  font-family: var(--morph-font-condensed);
+  font-stretch: 74%;
+  text-transform: uppercase;
+  font-size: clamp(2.1rem, 3.9vw, 3.7rem);
+  line-height: 0.95;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+.perf-title-strong {
+  font-weight: 800;
+}
+
+.perf-title-light {
+  font-weight: 300;
+  color: color-mix(in srgb, var(--ink) 88%, var(--bg));
+}
+
+.perf-title:focus {
+  outline: none;
+}
+
+.perf-headline {
+  max-width: 34ch;
+  font-size: clamp(1.02rem, 1.4vw, 1.15rem);
+  color: var(--ink-2);
+}
+
+.perf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 0.75rem;
+}
+
+.perf .button--gold {
+  min-height: 3rem;
+  padding: 0.7rem 1.6rem;
+  border: 0;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 12px 30px -12px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+.perf .button--gold:hover {
+  background: var(--h46-light);
+}
+
+.perf-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.perf-link:hover {
+  text-decoration: underline;
+}
+
+/* Fallback hero (no verified anatomy): the official photo, full bleed. */
+.perf-hero--plain {
+  min-height: min(78vh, 760px);
+  display: grid;
+  align-items: end;
+}
+
+.perf-hero--plain .perf-hero-copy {
+  max-width: var(--morph-max);
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--morph-gutter) clamp(1.75rem, 5vw, 3.5rem);
+}
+
+.perf-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.perf-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 60%;
+  animation: perf-settle 1400ms var(--morph-ease) both;
+}
+
+.perf-hero--plain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, transparent 22%, color-mix(in srgb, var(--bg) 62%, transparent) 60%, var(--bg) 100%);
+}
+
+/* Interlude: the official riding photo, with the official catchline. */
+.perf-interlude {
+  position: relative;
+  margin: 0;
+  isolation: isolate;
+}
+
+.perf-interlude-media {
+  aspect-ratio: 21 / 8;
+  overflow: hidden;
+}
+
+.perf-interlude-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+
+.perf-interlude::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(180deg, var(--bg) 0%, transparent 22%, transparent 55%, var(--bg) 100%),
+    linear-gradient(90deg, color-mix(in srgb, var(--bg) 75%, transparent) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.perf-interlude-copy {
+  position: absolute;
+  z-index: 1;
+  left: var(--morph-gutter);
+  bottom: clamp(1.5rem, 5vw, 3.5rem);
+  display: grid;
+  gap: 0.35rem;
+  max-width: min(38rem, 70%);
+  font-family: var(--morph-font-condensed);
+  font-stretch: 85%;
+  font-size: clamp(1.1rem, 2vw, 1.55rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.perf-intro {
+  max-width: var(--morph-max);
+  margin: 0 auto;
+  padding: 1.25rem var(--morph-gutter) 1rem;
+  color: var(--ink-2);
+}
+
+.perf-intro .statement {
+  max-width: 82ch;
+}
+
+.perf-chapters {
+  padding-bottom: 3rem;
+}
+
+.perf .section {
+  scroll-margin-top: 4rem;
+}
+
+.chapter {
+  max-width: var(--morph-max);
+  margin: 0 auto;
+  padding: clamp(1.6rem, 3.6vw, 3rem) var(--morph-gutter);
+  border-top: 1px solid var(--line);
+}
+
+.chapter[data-disclosure='collapsed'] {
+  padding-block: clamp(0.85rem, 1.6vw, 1.15rem);
+}
+
+.chapter[data-disclosure='collapsed'] .section-title {
+  font-size: clamp(1.25rem, 2.1vw, 1.7rem);
+}
+
+.chapter .section-header {
+  display: grid;
+  gap: 0.25rem 1rem;
+  margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.chapter .section-title {
+  font-family: var(--morph-font-condensed);
+  font-stretch: 78%;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(1.5rem, 2.8vw, 2.3rem);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+}
+
+.chapter.section--reference .section-title {
+  font-size: clamp(1.3rem, 2.1vw, 1.75rem);
+}
+
+.chapter .section-toggle-icon {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--bg));
+}
+
+/* Key figures strip */
+.perf .figures {
+  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+  border-top: 1px solid var(--accent);
+}
+
+.perf .figure {
+  padding: 1rem 1.25rem 1rem 0;
+}
+
+.perf .figure-value {
+  font-family: var(--morph-font-mono);
+  font-weight: 500;
+  font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.perf .figure--conflict .figure-value {
+  color: var(--warn);
+}
+
+
+/* ── Performance Studio ──────────────────────────────────────────────── */
+.studio {
+  display: grid;
+  grid-template-areas:
+    'stage'
+    'rail';
+  gap: 1.25rem;
+}
+
+.studio--hero {
+  max-width: 1440px;
+  min-height: calc(100svh - 7rem);
+  margin: 0 auto;
+  padding: clamp(1.25rem, 3.5vw, 2.75rem) var(--morph-gutter) clamp(1rem, 2.5vw, 1.75rem);
+  grid-template-columns: minmax(17rem, 0.78fr) minmax(0, 1.62fr);
+  grid-template-areas:
+    'lead stage'
+    'rail rail';
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2rem) clamp(1.5rem, 3.5vw, 3.5rem);
+}
+
+.studio-lead {
+  grid-area: lead;
+}
+
+.studio-stage {
+  grid-area: stage;
+  position: relative;
+}
+
+/*
+ * The vitrine: the official packshot (near-white background) framed as a lit display case. The
+ * crop keeps only the band where the bike is (24 % → 86 % of the square photo); the canvas inside
+ * keeps the photo's own coordinates, so the verified hotspot positions are untouched.
+ */
+.studio-canvas {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 100 / 62;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #f4f4f4;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--h46-accent) 45%, transparent),
+    0 50px 90px -40px #000,
+    0 0 120px -30px color-mix(in srgb, var(--h46-accent) 45%, transparent);
+  animation: studio-in 900ms var(--morph-ease) both;
+}
+
+/* The square photo box, shifted up so the crop shows its 24 % → 86 % band (24 / 62 = 38.71 %). */
+.studio-photo {
+  position: absolute;
+  left: 0;
+  top: -38.71%;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.studio-photo > img,
+.studio-photo > .picture--failed {
+  width: 100%;
+  height: 100%;
+}
+
+.studio-light {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    circle clamp(5rem, 11vw, 9rem) at var(--morph-spot-x) var(--morph-spot-y),
+    transparent 0 35%,
+    color-mix(in srgb, var(--h46-dark) 9%, transparent) 100%
+  );
+  transition:
+    --morph-spot-x 600ms var(--morph-ease),
+    --morph-spot-y 600ms var(--morph-ease);
+}
+
+.studio-canvas::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 0 70px color-mix(in srgb, var(--h46-dark) 16%, transparent);
+}
+
+.hotspot {
+  position: absolute;
+  z-index: 2;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: -1.125rem 0 0 -1.125rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--h46-accent);
+  box-shadow: 0 6px 18px -4px color-mix(in srgb, var(--h46-dark) 60%, transparent);
+  cursor: pointer;
+  transition:
+    transform 220ms var(--morph-ease),
+    background-color 220ms var(--morph-ease);
+}
+
+.hotspot-plus,
+.hotspot-plus::after {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.8rem;
+  height: 2px;
+  margin: -1px 0 0 -0.4rem;
+  border-radius: 2px;
+  background: var(--h46-dark);
+  transition: transform 260ms var(--morph-ease);
+}
+
+.hotspot-plus::after {
+  content: '';
+  margin: 0;
+  left: 0;
+  top: 0;
+  transform: rotate(90deg);
+}
+
+.hotspot:hover {
+  transform: scale(1.12);
+}
+
+.hotspot::before {
+  content: '';
+  position: absolute;
+  inset: -0.45rem;
+  border-radius: 50%;
+  border: 2px solid var(--h46-accent);
+  opacity: 0;
+}
+
+.hotspot--active {
+  background: var(--h46-dark);
+  transform: scale(1.12);
+}
+
+.hotspot--active .hotspot-plus,
+.hotspot--active .hotspot-plus::after {
+  background: var(--h46-accent);
+}
+
+.hotspot--active::before {
+  animation: perf-ping 1800ms var(--morph-ease) infinite;
+}
+
+.studio-tag {
+  position: absolute;
+  z-index: 3;
+  transform: translate(-50%, calc(-100% - 1.6rem));
+  padding: 0.3rem 0.7rem;
+  border-radius: 4px;
+  background: var(--h46-dark);
+  color: var(--h46-light);
+  border-bottom: 2px solid var(--h46-accent);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  transition:
+    left 500ms var(--morph-ease),
+    top 500ms var(--morph-ease);
+}
+
+.studio-hint {
+  position: absolute;
+  z-index: 2;
+  right: 0.9rem;
+  bottom: 0.65rem;
+  font-size: 0.78rem;
+  color: color-mix(in srgb, var(--h46-dark) 72%, #f4f4f4);
+}
+
+/*
+ * The lens: the official close-up of the chosen component. It straddles the top-left corner of
+ * the vitrine, the one corner the bike leaves empty, so it never hides a marker.
+ */
+.studio-lens {
+  position: absolute;
+  z-index: 4;
+  left: -1.25rem;
+  top: -1.5rem;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  justify-items: start;
+  gap: 0.75rem 0.5rem;
+}
+
+.studio-closeup {
+  grid-column: 1 / -1;
+  position: relative;
+  margin: 0;
+  animation: studio-in 520ms var(--morph-ease) both;
+}
+
+.studio-lens-glass {
+  display: block;
+  width: clamp(6rem, 8.5vw, 7.75rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #f4f4f4;
+  box-shadow:
+    0 0 0 3px var(--h46-accent),
+    0 0 0 8px color-mix(in srgb, var(--h46-dark) 85%, transparent),
+    0 20px 40px -14px #000;
+}
+
+.studio-lens-glass img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.studio-zoom {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scale(3.2);
+}
+
+.studio-zoom img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.studio-closeup-note {
+  position: absolute;
+  left: 50%;
+  bottom: -0.55rem;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  display: inline-block;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  background: var(--h46-dark);
+  color: var(--h46-light);
+  font-size: 0.72rem;
+}
+
+.studio-lens-label {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--h46-dark) 92%, transparent);
+  color: var(--h46-light);
+  font-size: 0.85rem;
+  line-height: 1.25;
+}
+
+.studio-lens-label .num {
+  color: var(--h46-accent);
+  font-size: 0.72rem;
+}
+
+.studio-lens-name {
+  font-weight: 700;
+}
+
+.anatomy-nav {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.lens-step {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid color-mix(in srgb, var(--h46-dark) 25%, transparent);
+  border-radius: 50%;
+  background: var(--h46-dark);
+  color: var(--h46-light);
+  cursor: pointer;
+}
+
+.lens-step:hover {
+  background: var(--h46-accent);
+  color: var(--h46-dark);
+}
+
+/* The rail: every component, its official close-up and its quoted line. */
+.studio-rail {
+  grid-area: rail;
+  position: relative;
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding-bottom: 0.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--accent) 55%, transparent) transparent;
+}
+
+.studio-rail > li {
+  flex: 0 0 clamp(13.5rem, 19vw, 16.5rem);
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  padding: 0.6rem 0.75rem 0.75rem;
+  border-bottom: 3px solid transparent;
+  scroll-snap-align: start;
+  opacity: 0.72;
+  transition:
+    opacity 260ms var(--morph-ease),
+    border-color 260ms var(--morph-ease),
+    background-color 260ms var(--morph-ease);
+}
+
+.studio-rail > li:hover,
+.studio-rail > li.is-active {
+  opacity: 1;
+}
+
+.studio-rail > li.is-active {
+  border-bottom-color: var(--accent);
+  background: color-mix(in srgb, var(--h46-light) 5%, transparent);
+}
+
+.rail-button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rail-thumb {
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #f4f4f4;
+}
+
+.rail-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rail-text {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.anatomy-num {
+  color: var(--accent);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.rail-label {
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+
+.rail-excerpt {
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.studio-rail > li.is-active .rail-excerpt {
+  -webkit-line-clamp: unset;
+  color: var(--ink);
+}
+
+/* ── Size finder ─────────────────────────────────────────────────────── */
+.size-finder {
+  display: grid;
+  grid-template-columns: minmax(14rem, 0.8fr) minmax(0, 2fr);
+  gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.size-input {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+}
+
+.size-input label {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-2);
+}
+
+.size-input-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  border-bottom: 2px solid var(--accent);
+}
+
+.size-input-row input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  appearance: textfield;
+  -moz-appearance: textfield;
+  border: 0;
+  background: transparent;
+  font-family: var(--morph-font-mono);
+  font-size: clamp(2.4rem, 5vw, 3.4rem);
+  line-height: 1.1;
+  padding: 0.1rem 0;
+}
+
+.size-input-row input::-webkit-outer-spin-button,
+.size-input-row input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.size-unit {
+  flex: none;
+  font-family: var(--morph-font-mono);
+  color: var(--ink-2);
+}
+
+.size-range {
+  width: 100%;
+  accent-color: var(--accent);
+  margin-top: 0.5rem;
+}
+
+.ruler {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: grid;
+  gap: 0.9rem;
+  padding-top: 1.4rem;
+}
+
+.ruler-track {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ruler-label {
+  font-size: 0.78rem;
+  color: var(--ink-2);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.ruler-bar {
+  position: relative;
+  height: 2.6rem;
+  background: var(--bg-2);
+  border-radius: 2px;
+}
+
+.ruler-track--image .ruler-bar {
+  height: 1.7rem;
+}
+
+.ruler-seg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--morph-font-mono);
+  font-size: 0.78rem;
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  transition: background-color 200ms var(--morph-ease), color 200ms var(--morph-ease);
+}
+
+.ruler-track--image .ruler-seg {
+  background: repeating-linear-gradient(90deg, transparent 0 6px, color-mix(in srgb, var(--ink) 8%, transparent) 6px 7px);
+  color: var(--ink-2);
+}
+
+.ruler-seg--hit {
+  background: var(--accent) !important;
+  color: var(--accent-ink) !important;
+}
+
+.ruler-marker {
+  position: absolute;
+  top: -0.4rem;
+  bottom: -0.4rem;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--h46-light);
+  box-shadow: 0 0 0 1px var(--h46-dark);
+  transition: left 120ms linear;
+}
+
+.ruler-scale {
+  position: relative;
+  height: 1.2rem;
+  margin-left: 8.25rem;
+  font-family: var(--morph-font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-2);
+}
+
+.ruler-scale span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.size-result .badge {
+  white-space: normal;
+  border-radius: var(--morph-radius);
+  padding: 0.35rem 0.6rem;
+}
+
+.size-result {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  min-height: 6rem;
+}
+
+.size-answer {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.size-answer-label {
+  font-size: 0.78rem;
+  color: var(--ink-2);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.size-answer-value {
+  font-family: var(--morph-font-condensed);
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: 3.2rem;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.size-image {
+  color: var(--ink-2);
+  font-size: 0.92rem;
+}
+
+.size-notes {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 0.94rem;
+}
+
+.size-advice {
+  max-width: 80ch;
+}
+
+.size-uncovered {
+  color: var(--warn);
+}
+
+/* ── Specifications ──────────────────────────────────────────────────── */
+.spec {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.spec-subtitle {
+  font-family: var(--morph-font-mono);
+  font-weight: 500;
+  font-size: 0.84rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin: 0.75rem 0 0.5rem;
+}
+
+.matrix-wrap {
+  margin-bottom: 1rem;
+}
+
+.matrix-wrap[open] > .matrix-summary {
+  margin-bottom: 0.5rem;
+}
+
+.features {
+  border-top: 1px solid var(--line);
+  columns: 2 26rem;
+  column-gap: 2.5rem;
+}
+
+.feature {
+  break-inside: avoid;
+  border-bottom: 1px solid var(--line);
+}
+
+.feature-heading button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.feature-heading button > span[lang] {
+  flex: 1;
+}
+
+.feature-index {
+  color: var(--accent);
+  font-size: 0.78rem;
+}
+
+.feature-body {
+  padding: 0 0 1rem 2rem;
+  color: color-mix(in srgb, var(--ink) 88%, var(--bg));
+  font-size: 0.94rem;
+}
+
+.feature-line + .feature-line {
+  margin-top: 0.3rem;
+}
+
+.feature-line--item {
+  padding-left: 0.9rem;
+  position: relative;
+}
+
+.feature-line--item::before {
+  content: '–';
+  position: absolute;
+  left: 0;
+  color: var(--ink-2);
+}
+
+.geometry-key {
+  color: var(--accent);
+  margin-right: 0.3rem;
+}
+
+.geometry-unit {
+  color: var(--ink-2);
+  font-size: 0.82rem;
+}
+
+/* Simplified mode on Performance: calmer hero, no ambient animation */
+.morph-mode--simplified .perf-hero--plain {
+  min-height: min(52vh, 520px);
+}
+
+.morph-mode--simplified .perf-intro {
+  font-size: 1.05em;
+  color: var(--ink);
+}
+
+.morph-mode--simplified .hotspot--active::before,
+.morph-mode--simplified .perf-hero-media img,
+.morph-mode--simplified .studio-canvas {
+  animation: none;
+}
+
+@keyframes perf-settle {
+  from {
+    transform: scale(1.06);
+    opacity: 0.4;
+  }
+}
+
+@keyframes perf-ping {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes studio-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+@media (max-width: 1000px) {
+  .studio--hero {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      'lead'
+      'stage'
+      'rail';
+  }
+
+  .size-finder {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ruler {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .perf-interlude-media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .perf-interlude-copy {
+    max-width: none;
+    right: var(--morph-gutter);
+  }
+
+  /* The lens leaves the vitrine and sits under it, as a row. */
+  .studio-lens {
+    position: static;
+    margin-top: 0.75rem;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.75rem;
+  }
+
+  .studio-closeup {
+    grid-column: auto;
+  }
+
+  .studio-lens-glass {
+    width: 5rem;
+    box-shadow:
+      0 0 0 2px var(--h46-accent),
+      0 12px 24px -10px #000;
+  }
+
+  .studio-closeup-note {
+    display: none;
+  }
+
+  .studio-lens-label {
+    background: none;
+    padding: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .hotspot {
+    width: 1.75rem;
+    height: 1.75rem;
+    margin: -0.875rem 0 0 -0.875rem;
+  }
+
+  .hotspot-plus,
+  .hotspot-plus::after {
+    width: 0.65rem;
+  }
+
+  .hotspot-plus {
+    margin-left: -0.325rem;
+  }
+
+  .studio-tag,
+  .studio-hint-text {
+    display: none;
+  }
+
+  .ruler-track {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.3rem;
+  }
+
+  .ruler-scale {
+    margin-left: 0;
+  }
+
+  .features {
+    columns: 1;
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "description": "Curated data-quality notes that cannot be detected generically. Each quote must exist verbatim at its JSONPath in the official dataset (checked by tests). Notes never change official values.",
+  "entries": [
+    {
+      "id": "brand-mention-mismatch",
+      "supermodelId": "300219",
+      "severity": "warning",
+      "topic": "Marque",
+      "message": "Le champ marque indique « DECATHLON » alors que plusieurs textes officiels et les images de deux coloris mentionnent « Artengo ». Afficher le champ marque tel quel et conserver les textes verbatim.",
+      "quotes": [
+        { "path": "$.brandLabel", "excerpt": "DECATHLON" },
+        { "path": "$.catchline", "excerpt": "Cette chaussette de tennis Artengo" },
+        { "path": "$.labTests", "excerpt": "nos chaussettes de sport Artengo" },
+        { "path": "$.functionalities[0].functionalityValue", "excerpt": "Sur cette chaussette de sport Artengo" }
+      ],
+      "visualEvidence": [
+        { "imageResourceId": "p1789916", "observation": "Logo « ARTENGO » lisible (coloris noir, modèle 962376)." },
+        { "imageResourceId": "p2204947", "observation": "Logo « ARTENGO » lisible (coloris blanc, modèle 8488911)." },
+        { "imageResourceId": "p3061753", "observation": "Autre logo, sans mention « ARTENGO » lisible (coloris blanc ultra, modèle 8795952)." },
+        { "imageResourceId": "p3061809", "observation": "Autre logo, sans mention « ARTENGO » lisible (coloris noir fumé, modèle 8795951)." }
+      ]
+    },
+    {
+      "id": "declared-audience-scope",
+      "supermodelId": "300219",
+      "severity": "info",
+      "topic": "Public visé",
+      "message": "Le texte « conçu pour » vise le joueur de tennis débutant, tandis que les métadonnées listent 16 sports. Présenter ces sports comme des métadonnées de classement, pas comme des usages validés.",
+      "quotes": [
+        { "path": "$.designedFor", "excerpt": "le joueur de tennis DEBUTANT" },
+        { "path": "$.sports[7].sportLabel", "excerpt": "tennis" },
+        { "path": "$.sports[0].sportLabel", "excerpt": "badminton" }
+      ],
+      "visualEvidence": []
+    }
+  ]
+}
